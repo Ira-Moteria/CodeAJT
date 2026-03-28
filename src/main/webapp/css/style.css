@@ -1,0 +1,238 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+}
+
+a { color: #4f46e5; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+    background: #4f46e5;
+    color: #fff;
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar .brand { font-size: 1.2rem; font-weight: 700; color: #fff; }
+.navbar nav a  { color: #c7d2fe; margin-left: 1.5rem; font-size: 0.9rem; }
+.navbar nav a:hover { color: #fff; text-decoration: none; }
+
+/* ── Auth pages (login / signup) ──────────────────────────── */
+.auth-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 56px);
+}
+
+.auth-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-card h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #1e1b4b;
+    text-align: center;
+}
+
+/* ── Form elements ────────────────────────────────────────── */
+.form-group { margin-bottom: 1.1rem; }
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: .35rem;
+    color: #555;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: .65rem .9rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color .2s;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4f46e5;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: .7rem 1.4rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+
+.btn-primary { background: #4f46e5; color: #fff; width: 100%; }
+.btn-primary:hover { background: #4338ca; }
+
+.btn-outline {
+    background: transparent;
+    border: 1.5px solid #4f46e5;
+    color: #4f46e5;
+}
+.btn-outline:hover { background: #eef2ff; }
+
+/* ── Alerts ───────────────────────────────────────────────── */
+.alert {
+    padding: .75rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+.alert-error   { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+.alert-success { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+
+/* ── Dashboard ────────────────────────────────────────────── */
+.container {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+.search-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.07);
+    padding: 2rem;
+    text-align: center;
+}
+
+.search-card h2 { font-size: 1.6rem; color: #1e1b4b; margin-bottom: .5rem; }
+.search-card p  { color: #6b7280; margin-bottom: 1.5rem; }
+
+.search-row {
+    display: flex;
+    gap: .75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.search-row input {
+    flex: 1;
+    min-width: 220px;
+    max-width: 400px;
+    padding: .7rem 1rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+}
+.search-row input:focus { border-color: #4f46e5; }
+
+/* ── Results ──────────────────────────────────────────────── */
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.results-header h2 { font-size: 1.3rem; color: #1e1b4b; }
+.results-count { color: #6b7280; font-size: .9rem; }
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+
+.opportunity-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    transition: box-shadow .2s;
+}
+.opportunity-card:hover { box-shadow: 0 6px 24px rgba(79,70,229,.15); }
+
+.opportunity-card .card-source {
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: .2rem .6rem;
+    border-radius: 20px;
+    width: fit-content;
+}
+.source-reddit   { background: #fff1f0; color: #ff4500; }
+.source-linkedin { background: #e8f4fd; color: #0077b5; }
+
+.opportunity-card h3 {
+    font-size: 1rem;
+    color: #1e1b4b;
+    line-height: 1.4;
+}
+
+.opportunity-card .card-desc {
+    font-size: .875rem;
+    color: #6b7280;
+    line-height: 1.5;
+    flex: 1;
+}
+
+.opportunity-card .card-email {
+    font-size: .8rem;
+    color: #059669;
+}
+
+.opportunity-card .card-link {
+    font-size: .85rem;
+    font-weight: 600;
+    color: #4f46e5;
+    margin-top: auto;
+}
+
+.no-results {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #9ca3af;
+}
+.no-results span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: #9ca3af;
+    font-size: .8rem;
+    margin-top: 3rem;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 480px) {
+    .auth-card { padding: 1.5rem 1rem; }
+    .search-row { flex-direction: column; align-items: stretch; }
+    .search-row input { max-width: 100%; }
+}
